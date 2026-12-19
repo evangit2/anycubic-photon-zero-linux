@@ -73,6 +73,29 @@ In Workshop: set Slice Settings (Basic defaults: 0.050 mm, 8 s normal,
 (`*.pw0`) → **Save** → **OK**. Files land in the Wine prefix `C:\test\`
 (the launcher copies inputs there; Workshop only sees `C:`).
 
+### Opening / saving files in the GUI (menus & dialogs)
+
+The menus work with a real mouse/trackpad, but two things trip people up —
+both verified by automated reproduction:
+
+1. **Click the `File` *word* in the menu bar** (top-left, just under the
+   title). Clicking the folder icon in the toolbar row below it does
+   nothing useful, and a fast stray click just toggles the menu shut.
+   Hovering `File` without clicking also does nothing — you must click.
+2. **In the dropdown, click the `Open…` row** (first row, `Ctrl+O`).
+   `Open Scene File` / `Save Scene File` / `Save As…` are greyed out for a
+   plain STL model — that's normal. If a click seems to "miss", use the
+   keyboard instead, with the Workshop window focused (click its title bar
+   first): **`Ctrl+O` opens the Open dialog.** Likewise **`Alt+S` slices**
+   (save dialog), **`Ctrl+I`** = Import, **`Ctrl+E`** = Export.
+   In the Open/Save dialog: double-click a file (or select + **Open**),
+   or type the filename (e.g. `C:\test\model.stl`) and press **Return**.
+   `Esc` cancels. Files live under `C:\test\` unless you browse via `Z:`.
+
+> Tip: you rarely need the dialogs at all — launch with the file
+> (`./launch-workshop.sh model.stl`) to open it directly, and use the
+> native slicer (`slicer/native_slice.py`) for headless STL→`.pw0`.
+
 ### 3. Print
 
 Copy the `.pw0` to the **root** of a USB stick (no folders, no special
@@ -178,6 +201,7 @@ tools-uinject.py          /dev/uinput GUI automation (menus, Alt+S slice, drags)
 | Model won't open / empty disk list | File outside prefix: use `./launch-workshop.sh file.stl` (copies to `C:\test\`) |
 | Window tiny / unmovable | Hyprland rule not loaded: `hyprctl reload`, check `~/.config/hypr/hyprland.lua`; move with SUPER+left-drag |
 | Slice button/did nothing | Use **Alt+S**, then Save → OK; cyan button only switches tabs |
+| File → Open seems dead | Click the `File` **word** (not the folder icon), then the `Open…` row; or focus Workshop and press **Ctrl+O**. Greyed Scene entries are normal for STLs |
 | Native slicer rejects STL | Oversize (>55.44×98.637×150): rotate/split in CAD or Workshop; check `--layer-h` in [0.01, 0.2] |
 | Printer ignores USB file | Root of stick only, no folders/special chars; ≤32 GB stick recommended |
 
