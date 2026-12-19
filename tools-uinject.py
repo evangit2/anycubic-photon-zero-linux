@@ -3,6 +3,7 @@
 
 Usage:
   uinject.py click X Y [right]          warp (hyprctl) + click at global coords
+  uinject.py dclick X Y             double-click at global coords
   uinject.py key [ALT|CTRL|SHIFT+]KEY   e.g. alt+c, ctrl+o, F10, Down, Return
   uinject.py type TEXT                  type ASCII text at cursor focus
   uinject.py drag X1 Y1 X2 Y2 [resize]  SUPER+drag (move window) or SUPER+RMB (resize)
@@ -146,6 +147,11 @@ def main():
                 time.sleep(0.05)
             time.sleep(0.3)
             ui.key(BTN_LEFT, 0)
+        elif cmd == "dclick":
+            warp(float(sys.argv[2]), float(sys.argv[3]))
+            click(ui)
+            time.sleep(0.12)
+            click(ui)
         elif cmd == "key":
             chord(ui, sys.argv[2])
         elif cmd == "type":
