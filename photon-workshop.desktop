@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Anycubic Photon Workshop (Photon Zero)
+GenericName=Resin 3D printer slicer
+Comment=Anycubic Photon Workshop V2.1.21 under Wine (Photon Zero default)
+Exec=/home/rsks/Work/anycubic-photon-zero-linux/launch-workshop.sh %F
+Icon=/home/rsks/Work/anycubic-photon-zero-linux/photon-workshop.png
+Terminal=false
+Categories=Graphics;3DGraphics;
+MimeType=application/sla;
+StartupWMClass=photon_workshop_v2.1.21.exe
+Keywords=anycubic;photon;zero;slicer;resin;pw0;

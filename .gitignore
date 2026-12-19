@@ -1,0 +1,17 @@
+# Proprietary payloads (download separately, never commit)
+downloads/
+extracted/
+wineprefix/
+*.exe
+*.msi
+*.dmg
+7z*.tar.xz
+# Wine prefix must never be committed (contains absolute paths + app binaries)
+drive_c/
+*.reg
+# Python
+__pycache__/
+*.pyc
+# Screenshots working set (keep only screenshots/ curated set)
+evidence/
+*.log
