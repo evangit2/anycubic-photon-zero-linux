@@ -10,7 +10,7 @@ mkdir -p "$BASE/downloads" "$BASE/tools" "$PFX/drive_c/test"
 
 echo "==> [1/6] Flatpak Wine (org.winehq.Wine wow64-25.08)"
 flatpak install --user -y flathub 'org.winehq.Wine//wow64-25.08' || true
-flatpak override --user --filesystem=home org.winehq.Wine || true
+flatpak override --user --filesystem=home --filesystem=/run/media org.winehq.Wine || true
 
 echo "==> [2/6] Download Photon Workshop installer (official GitHub release v2.1.21)"
 if [ ! -f "$INSTALLER" ]; then
@@ -94,6 +94,15 @@ done
 # CRITICAL: forward-slash machineDir (backslash paths are ignored -> Photon S default)
 printf '[uipara]\r\nlanguage=0\r\nmachineDir=C:/users/%s/AppData/Local/ANYCUBIC/Photon_Workshop_V2.1.21/machine_type/Photon Zero\r\nresType=Basic\r\nworkingDir=C:/\r\nrecentFiles=@Invalid()\r\n' "$(whoami)" > "$STATE/anycubic.wks"
 echo "    state: $STATE"
+# USB stick: map the automount point (e.g. /run/media/<user>/<LABEL>) to E: so
+# Workshop's save dialog can write .pw0 straight to the stick. Without the
+# /run/media flatpak grant above, E: appears in the tree but saves crash
+# ("program has encountered a serious problem"). Raw /dev/sda* device links
+# (d::/f::) are deliberately NOT kept — only the mountpoint mapping.
+for MNT in "$PFX/dosdevices/e:"; do rm -f "$MNT"; done
+for MNT in /run/media/"$(whoami)"/*; do
+  [ -d "$MNT" ] && ln -sfn "$MNT" "$PFX/dosdevices/e:" && echo "    USB E: -> $MNT"
+done
 
 echo "==> [5/6] Hyprland window rule (floating 1440x900 on DP-2)"
 HYPR="$HOME/.config/hypr/hyprland.lua"

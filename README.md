@@ -159,7 +159,13 @@ Same Bore STL, same Basic settings. Full byte-level audit:
 
 - Runtime: Flatpak Wine via `wine-run.sh` (dedicated prefix
   `~/.var/app/org.winehq.Wine/data/wineprefixes/photonzero`, `WINEDLLOVERRIDES=mscoree,mshtml=`).
-  `flatpak override --filesystem=home` is required or Workshop can't see your files.
+  `flatpak override --filesystem=home --filesystem=/run/media` is required or
+  Workshop can't see your files / USB stick. USB appears as **`(E:)`** in the
+  save dialog (mountpoint `/run/media/<user>/<LABEL>`); saving via the tree
+  works once `/run/media` is granted — without it Workshop crashes on save
+  to `E:`. (Trade-off: Workshop's native Qt/Wine dialogs can't be replaced
+  with the Linux file manager; if they annoy you, slice headless with
+  `slicer/native_slice.py` and copy the `.pw0` to the stick in Folio.)
 - **Machine-type fix:** Workshop persisted Photon S because `machineDir` in
   `anycubic.wks` used backslashes (ignored) and Photon S enumerated first.
   Fix: forward-slash `C:/…/machine_type/Photon Zero` + complete per-machine
@@ -204,6 +210,7 @@ tools-uinject.py          /dev/uinput GUI automation (menus, Alt+S slice, drags)
 | File → Open seems dead | Click the `File` **word** (not the folder icon), then the `Open…` row; or focus Workshop and press **Ctrl+O**. Greyed Scene entries are normal for STLs |
 | Native slicer rejects STL | Oversize (>55.44×98.637×150): rotate/split in CAD or Workshop; check `--layer-h` in [0.01, 0.2] |
 | Printer ignores USB file | Root of stick only, no folders/special chars; ≤32 GB stick recommended |
+| Workshop crashes saving to USB (E:) | Grant `/run/media`: `flatpak override --user --filesystem=/run/media org.winehq.Wine`, keep only `e: -> /run/media/<user>/<LABEL>` in `dosdevices/` (delete `d::`/`f::` device links), then relaunch. Or save to `C:\test\` and copy to the stick in Folio |
 
 ## Printing
 
